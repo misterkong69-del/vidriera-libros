@@ -78,6 +78,7 @@
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
+      object-position: center 65%;
       display: block;
       border: 2px solid var(--borde);
       background: #241e19;
@@ -101,13 +102,15 @@
     .btn {
       text-decoration: none;
       border: 1.5px solid var(--tinta);
-      padding: 8px 12px;
-      font-size: 13px;
+      padding: 7px 10px;
+      font-size: 12.5px;
       font-weight: bold;
       color: var(--tinta);
       background: #fffaf0;
       cursor: pointer;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
     }
     .btn.primario {
       background: var(--bordo);
@@ -170,7 +173,15 @@
           <button type="button" class="btn primario js-comprar" data-tomo="La Nave 403 y el Enigma del Apagón" disabled>
             Comprar · $5.000 ARS
           </button>
-          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20La%20Nave%20403">Avisar pago</a>
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20La%20Nave%20403" target="_blank" rel="noopener noreferrer">
+            Gmail
+          </a>
+          <button type="button" class="btn js-copiar-mail" data-tomo="La Nave 403 y el Enigma del Apagón">
+            Copiar mail
+          </button>
+          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20La%20Nave%20403" target="_top">
+            App mail
+          </a>
         </div>
       </article>
 
@@ -186,44 +197,10 @@
           <button type="button" class="btn primario js-comprar" data-tomo="El 380 S" disabled>
             Comprar · $5.000 ARS
           </button>
-          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20El%20380%20S">Avisar pago</a>
-        </div>
-      </article>
-    </div>
-
-    <section class="colofones" aria-label="Colofones">
-      <div id="colofon-1" class="colofon">
-        <strong>Colofón Vol. I · Nota-ión:</strong> Tirada digital de colección · VentaniYa · Mar del Plata. Entrega tras confirmar comprobante.
-      </div>
-      <div id="colofon-2" class="colofon">
-        <strong>Colofón Vol. II · Nota-ión:</strong> Edición II · Vehículos elegidos por la Luz · Evaristo Arístides. Entrega tras confirmar comprobante.
-      </div>
-    </section>
-
-    <footer>
-      Ediciones Los Atlantes · VentaniYa Soluciones · ventaniyasoluciones.ar
-    </footer>
-  </div>
-
-  <script>
-    const MP_LINK = "https://link.mercadopago.com.ar/ventaniyasoluciones";
-    const termsCheck = document.getElementById("termsCheck");
-    const buyButtons = document.querySelectorAll(".js-comprar");
-
-    function syncButtons() {
-      buyButtons.forEach((btn) => {
-        btn.disabled = !termsCheck.checked;
-      });
-    }
-
-    termsCheck.addEventListener("change", syncButtons);
-
-    buyButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!termsCheck.checked) return;
-        window.open(MP_LINK, "_blank", "noopener,noreferrer");
-      });
-    });
-  </script>
-</body>
-</html>
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20El%20380%20S" target="_blank" rel="noopener noreferrer">
+            Gmail
+          </a>
+          <button type="button" class="btn js-copiar-mail" data-tomo="El 380 S">
+            Copiar mail
+          </button>
+          <a class="btn" href="mailto:ventaniyasol
