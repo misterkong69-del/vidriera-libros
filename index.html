@@ -44,8 +44,8 @@
     .sub { margin: 0; font-style: italic; font-size: 15px; }
     .grilla {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
     }
     .ficha {
       border: 1.5px solid var(--borde);
@@ -54,6 +54,46 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+    }
+    .caratula {
+      border: 2px solid var(--borde);
+      background: linear-gradient(160deg, #241e19 0%, #3d2c22 55%, #1d2b26 100%);
+      color: #f6efe0;
+      padding: 18px 14px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .caratula.con-foto::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 15, 12, 0.55);
+    }
+    .caratula > * { position: relative; z-index: 1; }
+    .caratula .editorial {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e5c687;
+    }
+    .caratula .titulo-tapa {
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    .caratula .pie-tapa {
+      font-size: 11px;
+      border-top: 1px solid rgba(246, 239, 224, 0.35);
+      padding-top: 8px;
+      color: #efe5cf;
     }
     .tomo {
       font-size: 12px;
@@ -112,6 +152,11 @@
     <div class="grilla">
       <article class="ficha">
         <div>
+          <div class="caratula" style="background-image: url('tapa-403.jpg');">
+            <div class="editorial">Ediciones Los Atlantes · Vol. I</div>
+            <div class="titulo-tapa">La Nave 403 y el Enigma del Apagón</div>
+            <div class="pie-tapa">Colección de bolsillo · Mar del Plata</div>
+          </div>
           <div class="tomo">Volumen I · Colección</div>
           <h2>La Nave 403 y el Enigma del Apagón</h2>
           <div class="precio">$5.000 ARS · Edición digital</div>
@@ -125,6 +170,11 @@
 
       <article class="ficha">
         <div>
+          <div class="caratula" style="background-image: url('tapa-380s.jpg');">
+            <div class="editorial">Ediciones Los Atlantes · Edición II</div>
+            <div class="titulo-tapa">El 380 S</div>
+            <div class="pie-tapa">Vehículos elegidos por la Luz · Evaristo Arístides</div>
+          </div>
           <div class="tomo">Volumen II · Vehículos elegidos por la Luz</div>
           <h2>El 380 S</h2>
           <div class="precio">$5.000 ARS · Edición II</div>
@@ -147,8 +197,7 @@
     </section>
 
     <footer>
-      Obra de colección y fantasía inspirada en memoria familiar y calle (sin validez notarial ni fe pública).
-      · ventaniyasoluciones.ar
+      Ediciones Los Atlantes · VentaniYa Soluciones · ventaniyasoluciones.ar
     </footer>
   </div>
 </body>
