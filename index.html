@@ -117,11 +117,17 @@
       color: #fff;
       border-color: var(--bordo);
     }
-    .btn.primario:disabled {
+    .btn.bloqueado {
       background: #c9beb4;
       border-color: #9e948b;
       color: #5a524b;
-      cursor: not-allowed;
+      opacity: 0.75;
+    }
+    .aviso-pago {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--bordo);
+      min-height: 16px;
     }
     .colofones {
       margin-top: 22px;
@@ -169,19 +175,22 @@
           <div class="precio">$5.000 ARS · Edición digital</div>
           <p>Seis relatos entre el apagón costero, Sierra de los Padres, el Citroën CX Pallas y el rescate del 403.</p>
         </div>
-        <div class="acciones">
-          <button type="button" class="btn primario js-comprar" data-tomo="La Nave 403 y el Enigma del Apagón" disabled>
-            Comprar · $5.000 ARS
-          </button>
-          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20La%20Nave%20403" target="_blank" rel="noopener noreferrer">
-            Gmail
-          </a>
-          <button type="button" class="btn js-copiar-mail" data-tomo="La Nave 403 y el Enigma del Apagón">
-            Copiar mail
-          </button>
-          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20La%20Nave%20403" target="_top">
-            App mail
-          </a>
+        <div>
+          <div class="acciones">
+            <a class="btn primario js-comprar bloqueado" href="https://link.mercadopago.com.ar/ventaniyasoluciones" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+              Comprar · $5.000 ARS
+            </a>
+            <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20La%20Nave%20403" target="_blank" rel="noopener noreferrer">
+              Gmail
+            </a>
+            <button type="button" class="btn js-copiar-mail" data-tomo="La Nave 403 y el Enigma del Apagón">
+              Copiar mail
+            </button>
+            <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20La%20Nave%20403" target="_top">
+              App mail
+            </a>
+          </div>
+          <div class="aviso-pago" role="status" aria-live="polite"></div>
         </div>
       </article>
 
@@ -193,14 +202,83 @@
           <div class="precio">$5.000 ARS · Edición II</div>
           <p>Crónicas de La Plata, Diagonal 74, City Bell y Ringuelet con el Torino 380 S verde hasta el simulador de 2026.</p>
         </div>
-        <div class="acciones">
-          <button type="button" class="btn primario js-comprar" data-tomo="El 380 S" disabled>
-            Comprar · $5.000 ARS
-          </button>
-          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20El%20380%20S" target="_blank" rel="noopener noreferrer">
-            Gmail
-          </a>
-          <button type="button" class="btn js-copiar-mail" data-tomo="El 380 S">
-            Copiar mail
-          </button>
-          <a class="btn" href="mailto:ventaniyasol
+        <div>
+          <div class="acciones">
+            <a class="btn primario js-comprar bloqueado" href="https://link.mercadopago.com.ar/ventaniyasoluciones" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+              Comprar · $5.000 ARS
+            </a>
+            <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ventaniyasoluciones@gmail.com&su=Comprobante%20-%20El%20380%20S" target="_blank" rel="noopener noreferrer">
+              Gmail
+            </a>
+            <button type="button" class="btn js-copiar-mail" data-tomo="El 380 S">
+              Copiar mail
+            </button>
+            <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20El%20380%20S" target="_top">
+              App mail
+            </a>
+          </div>
+          <div class="aviso-pago" role="status" aria-live="polite"></div>
+        </div>
+      </article>
+    </div>
+
+    <section class="colofones" aria-label="Colofones">
+      <div id="colofon-1" class="colofon">
+        <strong>Colofón Vol. I · Nota-ión:</strong> Tirada digital de colección · VentaniYa · Mar del Plata. Entrega tras confirmar comprobante.
+      </div>
+      <div id="colofon-2" class="colofon">
+        <strong>Colofón Vol. II · Nota-ión:</strong> Edición II · Vehículos elegidos por la Luz · Evaristo Arístides. Entrega tras confirmar comprobante.
+      </div>
+    </section>
+
+    <footer>
+      Ediciones Los Atlantes · VentaniYa Soluciones · ventaniyasoluciones.ar
+    </footer>
+  </div>
+
+  <script>
+    const MAIL_VENTANIYA = "ventaniyasoluciones@gmail.com";
+    const termsCheck = document.getElementById("termsCheck");
+    const buyLinks = document.querySelectorAll(".js-comprar");
+
+    function syncLinks() {
+      const enabled = termsCheck.checked;
+      buyLinks.forEach((link) => {
+        link.classList.toggle("bloqueado", !enabled);
+        link.setAttribute("aria-disabled", String(!enabled));
+        if (enabled) {
+          const aviso = link.closest(".ficha")?.querySelector(".aviso-pago");
+          if (aviso) aviso.textContent = "";
+        }
+      });
+    }
+
+    termsCheck.addEventListener("change", syncLinks);
+
+    buyLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (termsCheck.checked) return;
+        event.preventDefault();
+        const aviso = link.closest(".ficha")?.querySelector(".aviso-pago");
+        if (aviso) {
+          aviso.textContent = "Marcá primero la casilla de términos de uso.";
+        }
+      });
+    });
+
+    document.querySelectorAll(".js-copiar-mail").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const tomo = btn.dataset.tomo || "Ediciones Los Atlantes";
+        const texto = `${MAIL_VENTANIYA} (Asunto: Comprobante - ${tomo})`;
+        try {
+          await navigator.clipboard.writeText(MAIL_VENTANIYA);
+          btn.textContent = "Copiado ✓";
+        } catch {
+          window.prompt("Copiá este correo para enviar el comprobante:", texto);
+        }
+        setTimeout(() => { btn.textContent = "Copiar mail"; }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
