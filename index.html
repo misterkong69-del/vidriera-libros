@@ -42,6 +42,25 @@
     }
     h1 { margin: 6px 0; font-size: 28px; }
     .sub { margin: 0; font-style: italic; font-size: 15px; }
+    .barra-condiciones {
+      border: 1px solid var(--borde);
+      background: #fffaf0;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .barra-condiciones label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
     .grilla {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -56,44 +75,13 @@
       justify-content: space-between;
     }
     .caratula {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
       border: 2px solid var(--borde);
-      background: linear-gradient(160deg, #241e19 0%, #3d2c22 55%, #1d2b26 100%);
-      color: #f6efe0;
-      padding: 18px 14px;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
+      background: #241e19;
       margin-bottom: 14px;
-      position: relative;
-      background-size: cover;
-      background-position: center;
-    }
-    .caratula.con-foto::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(18, 15, 12, 0.55);
-    }
-    .caratula > * { position: relative; z-index: 1; }
-    .caratula .editorial {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #e5c687;
-    }
-    .caratula .titulo-tapa {
-      font-size: 22px;
-      line-height: 1.15;
-      margin: 10px 0;
-      font-weight: bold;
-    }
-    .caratula .pie-tapa {
-      font-size: 11px;
-      border-top: 1px solid rgba(246, 239, 224, 0.35);
-      padding-top: 8px;
-      color: #efe5cf;
     }
     .tomo {
       font-size: 12px;
@@ -113,13 +101,25 @@
     .btn {
       text-decoration: none;
       border: 1.5px solid var(--tinta);
-      padding: 7px 11px;
+      padding: 8px 12px;
       font-size: 13px;
       font-weight: bold;
       color: var(--tinta);
       background: #fffaf0;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .btn.primario { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    .btn.primario {
+      background: var(--bordo);
+      color: #fff;
+      border-color: var(--bordo);
+    }
+    .btn.primario:disabled {
+      background: #c9beb4;
+      border-color: #9e948b;
+      color: #5a524b;
+      cursor: not-allowed;
+    }
     .colofones {
       margin-top: 22px;
       display: grid;
@@ -149,40 +149,44 @@
       <p class="sub">Novelas playeras de quiosco y reposera · Por Evaristo Arístides</p>
     </header>
 
+    <div class="barra-condiciones">
+      <label>
+        <input type="checkbox" id="termsCheck">
+        Acepto los términos de uso y conservación del archivo digital.
+      </label>
+      <span>Entrega del PDF tras confirmar comprobante a ventaniyasoluciones@gmail.com</span>
+    </div>
+
     <div class="grilla">
       <article class="ficha">
         <div>
-          <div class="caratula" style="background-image: url('tapa-403.jpg');">
-            <div class="editorial">Ediciones Los Atlantes · Vol. I</div>
-            <div class="titulo-tapa">La Nave 403 y el Enigma del Apagón</div>
-            <div class="pie-tapa">Colección de bolsillo · Mar del Plata</div>
-          </div>
+          <img class="caratula" src="tapa-403.jpg" alt="Carátula de La Nave 403 y el Enigma del Apagón">
           <div class="tomo">Volumen I · Colección</div>
           <h2>La Nave 403 y el Enigma del Apagón</h2>
           <div class="precio">$5.000 ARS · Edición digital</div>
           <p>Seis relatos entre el apagón costero, Sierra de los Padres, el Citroën CX Pallas y el rescate del 403.</p>
         </div>
         <div class="acciones">
-          <a class="btn primario" href="LINK_MP_VOLUMEN_1" target="_blank" rel="noopener">Comprar · $5.000 ARS</a>
-          <a class="btn" href="mailto:misterkong69@gmail.com?subject=Comprobante%20-%20La%20Nave%20403">Avisar pago</a>
+          <button type="button" class="btn primario js-comprar" data-tomo="La Nave 403 y el Enigma del Apagón" disabled>
+            Comprar · $5.000 ARS
+          </button>
+          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20La%20Nave%20403">Avisar pago</a>
         </div>
       </article>
 
       <article class="ficha">
         <div>
-          <div class="caratula" style="background-image: url('tapa-380s.jpg');">
-            <div class="editorial">Ediciones Los Atlantes · Edición II</div>
-            <div class="titulo-tapa">El 380 S</div>
-            <div class="pie-tapa">Vehículos elegidos por la Luz · Evaristo Arístides</div>
-          </div>
+          <img class="caratula" src="tapa-380s.jpg" alt="Carátula de El 380 S">
           <div class="tomo">Volumen II · Vehículos elegidos por la Luz</div>
           <h2>El 380 S</h2>
           <div class="precio">$5.000 ARS · Edición II</div>
           <p>Crónicas de La Plata, Diagonal 74, City Bell y Ringuelet con el Torino 380 S verde hasta el simulador de 2026.</p>
         </div>
         <div class="acciones">
-          <a class="btn primario" href="LINK_MP_VOLUMEN_2" target="_blank" rel="noopener">Comprar · $5.000 ARS</a>
-          <a class="btn" href="mailto:misterkong69@gmail.com?subject=Comprobante%20-%20El%20380%20S">Avisar pago</a>
+          <button type="button" class="btn primario js-comprar" data-tomo="El 380 S" disabled>
+            Comprar · $5.000 ARS
+          </button>
+          <a class="btn" href="mailto:ventaniyasoluciones@gmail.com?subject=Comprobante%20-%20El%20380%20S">Avisar pago</a>
         </div>
       </article>
     </div>
@@ -200,5 +204,26 @@
       Ediciones Los Atlantes · VentaniYa Soluciones · ventaniyasoluciones.ar
     </footer>
   </div>
+
+  <script>
+    const MP_LINK = "https://link.mercadopago.com.ar/ventaniyasoluciones";
+    const termsCheck = document.getElementById("termsCheck");
+    const buyButtons = document.querySelectorAll(".js-comprar");
+
+    function syncButtons() {
+      buyButtons.forEach((btn) => {
+        btn.disabled = !termsCheck.checked;
+      });
+    }
+
+    termsCheck.addEventListener("change", syncButtons);
+
+    buyButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!termsCheck.checked) return;
+        window.open(MP_LINK, "_blank", "noopener,noreferrer");
+      });
+    });
+  </script>
 </body>
 </html>
