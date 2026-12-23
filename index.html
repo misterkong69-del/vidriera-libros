@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ediciones Los Atlantes — Vitrina VentaniYa</title>
+  <style>
+    :root {
+      --papel: #f3ead8;
+      --tinta: #1e1b18;
+      --bordo: #6e241b;
+      --borde: #4a3f32;
+      --acento: #2b4c3f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .vitrina {
+      max-width: 920px;
+      margin: 0 auto;
+      border: 3px double var(--borde);
+      padding: 20px;
+      background: #f8f2e6;
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid var(--borde);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .sello {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bordo);
+      font-weight: bold;
+    }
+    h1 { margin: 6px 0; font-size: 28px; }
+    .sub { margin: 0; font-style: italic; font-size: 15px; }
+    .grilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .ficha {
+      border: 1.5px solid var(--borde);
+      background: var(--papel);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tomo {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--acento);
+      font-weight: bold;
+    }
+    .ficha h2 { margin: 6px 0 4px; font-size: 20px; }
+    .precio {
+      font-weight: bold;
+      color: var(--bordo);
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .ficha p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; }
+    .acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      text-decoration: none;
+      border: 1.5px solid var(--tinta);
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--tinta);
+      background: #fffaf0;
+    }
+    .btn.primario { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    footer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--borde);
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="vitrina">
+    <header>
+      <div class="sello">VentaniYa Soluciones · Mar del Plata · EstampiYA</div>
+      <h1>Ediciones Los Atlantes</h1>
+      <p class="sub">Novelas playeras de quiosco y reposera · Por Evaristo Arístides</p>
+    </header>
+
+    <div class="grilla">
+      <article class="ficha">
+        <div>
+          <div class="tomo">Volumen I · Colección</div>
+          <h2>La Nave 403 y el Enigma del Apagón</h2>
+          <div class="precio">$5.000 ARS (guiño: $250 m/n)</div>
+          <p>Seis relatos entre el apagón costero, Sierra de los Padres, el Citroën CX Pallas y el rescate del 403 en los 70.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn primario" href="PDF_VOLUMEN_1.pdf" target="_blank" rel="noopener">Leer / Bajar PDF</a>
+          <a class="btn" href="#colofon-1">Colofón</a>
+        </div>
+      </article>
+
+      <article class="ficha">
+        <div>
+          <div class="tomo">Volumen II · Vehículos elegidos por la Luz</div>
+          <h2>El 380 S</h2>
+          <div class="precio">$5.000 ARS · Edición II</div>
+          <p>Crónicas de La Plata, Diagonal 74, City Bell y Ringuelet con el Torino 380 S verde hasta el simulador de 2026.</p>
+        </div>
+        <div class="acciones">
+          <a class="btn primario" href="PDF_VOLUMEN_2.pdf" target="_blank" rel="noopener">Leer / Bajar PDF</a>
+          <a class="btn" href="#colofon-2">Colofón</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Obra de colección y fantasía inspirada en memoria familiar y calle (sin validez notarial ni fe pública).
+      · ventaniyasoluciones.ar
+    </footer>
+  </div>
+</body>
+</html>
