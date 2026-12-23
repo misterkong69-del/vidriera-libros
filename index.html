@@ -80,6 +80,18 @@
       background: #fffaf0;
     }
     .btn.primario { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+    .colofones {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .colofon {
+      border: 1px dashed var(--borde);
+      background: #fffaf0;
+      padding: 12px;
+      font-size: 13px;
+    }
     footer {
       margin-top: 22px;
       padding-top: 12px;
@@ -102,12 +114,12 @@
         <div>
           <div class="tomo">Volumen I · Colección</div>
           <h2>La Nave 403 y el Enigma del Apagón</h2>
-          <div class="precio">$5.000 ARS (guiño: $250 m/n)</div>
-          <p>Seis relatos entre el apagón costero, Sierra de los Padres, el Citroën CX Pallas y el rescate del 403 en los 70.</p>
+          <div class="precio">$5.000 ARS · Edición digital</div>
+          <p>Seis relatos entre el apagón costero, Sierra de los Padres, el Citroën CX Pallas y el rescate del 403.</p>
         </div>
         <div class="acciones">
-          <a class="btn primario" href="PDF_VOLUMEN_1.pdf" target="_blank" rel="noopener">Leer / Bajar PDF</a>
-          <a class="btn" href="#colofon-1">Colofón</a>
+          <a class="btn primario" href="LINK_MP_VOLUMEN_1" target="_blank" rel="noopener">Comprar · $5.000 ARS</a>
+          <a class="btn" href="mailto:misterkong69@gmail.com?subject=Comprobante%20-%20La%20Nave%20403">Avisar pago</a>
         </div>
       </article>
 
@@ -119,11 +131,20 @@
           <p>Crónicas de La Plata, Diagonal 74, City Bell y Ringuelet con el Torino 380 S verde hasta el simulador de 2026.</p>
         </div>
         <div class="acciones">
-          <a class="btn primario" href="PDF_VOLUMEN_2.pdf" target="_blank" rel="noopener">Leer / Bajar PDF</a>
-          <a class="btn" href="#colofon-2">Colofón</a>
+          <a class="btn primario" href="LINK_MP_VOLUMEN_2" target="_blank" rel="noopener">Comprar · $5.000 ARS</a>
+          <a class="btn" href="mailto:misterkong69@gmail.com?subject=Comprobante%20-%20El%20380%20S">Avisar pago</a>
         </div>
       </article>
     </div>
+
+    <section class="colofones" aria-label="Colofones">
+      <div id="colofon-1" class="colofon">
+        <strong>Colofón Vol. I · Nota-ión:</strong> Tirada digital de colección · VentaniYa · Mar del Plata. Entrega tras confirmar comprobante.
+      </div>
+      <div id="colofon-2" class="colofon">
+        <strong>Colofón Vol. II · Nota-ión:</strong> Edición II · Vehículos elegidos por la Luz · Evaristo Arístides. Entrega tras confirmar comprobante.
+      </div>
+    </section>
 
     <footer>
       Obra de colección y fantasía inspirada en memoria familiar y calle (sin validez notarial ni fe pública).
